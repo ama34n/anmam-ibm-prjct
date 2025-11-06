@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP Generator & Validator</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px #ccc; }
+        button { width: 100%; padding: 12px; background: #007bff; border: none; color: white; font-size: 18px; margin-top: 10px; cursor: pointer; border-radius: 6px; }
+        button:hover { background: #0056b3; }
+        input { width: 100%; padding: 12px; margin-top: 10px; font-size: 16px; }
+        .result { background: #eaf7ff; padding: 10px; margin-top: 10px; border-left: 4px solid #007bff; }
+        .valid { color: green; font-weight: bold; }
+        .invalid { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>OTP Generator & Validator</h2>
+
+    <!-- Generate Secret -->
+    <form method="POST">
+        <button name="action" value="generate_secret">Generate New Secret</button>
+    </form>
+
+    {% if secret %}
+    <div class="result">
+        <strong>Your Secret:</strong> {{ secret }}
+    </div>
+    {% endif %}
+
+    <!-- Generate OTP -->
+    <form method="POST">
+        <input type="text" name="secret" placeholder="Enter Secret" value="{{ secret }}">
+        <button name="action" value="generate_otp">Generate OTP</button>
+    </form>
+
+    {% if generated_otp %}
+    <div class="result">
+        <strong>Generated OTP:</strong> {{ generated_otp }}
+    </div>
+    {% endif %}
+
+    <!-- Validate OTP -->
+    <form method="POST">
+        <input type="text" name="secret" placeholder="Enter Secret" value="{{ secret }}">
+        <input type="text" name="otp" placeholder="Enter OTP to Validate">
+        <button name="action" value="validate_otp">Validate OTP</button>
+    </form>
+
+    {% if validation_result is not none %}
+    <div class="result">
+        {% if validation_result %}
+        <span class="valid">✅ OTP is VALID!</span>
+        {% else %}
+        <span class="invalid">❌ OTP is INVALID!</span>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+
